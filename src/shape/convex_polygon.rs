@@ -227,12 +227,15 @@ impl ConvexPolygon {
 
         // Second, find vertices that can be removed because
         // of collinearity of adjacent faces.
+        // Each normal is compared to the last one that was kept. Otherwise all
+        // the vertices of a finely discretized curve would be removed.
+        let mut last_normal = normals[0];
         for i2 in 1..points.len() {
-            let i1 = i2 - 1;
-            if normals[i1].dot(normals[i2]) > 1.0 - eps {
+            if last_normal.dot(normals[i2]) > 1.0 - eps {
                 // Remove
                 nremoved += 1;
             } else {
+                last_normal = normals[i2];
                 points[i2 - nremoved] = points[i2];
                 normals[i2 - nremoved] = normals[i2];
             }
@@ -243,6 +246,14 @@ impl ConvexPolygon {
         normals.truncate(new_length);
 
         if points.len() > 2 {
+            if nremoved > 0 {
+                // The remaining edges are longer, so their direction can differ slightly.
+                for (i1, normal) in normals.iter_mut().enumerate() {
+                    let i2 = (i1 + 1) % points.len();
+                    *normal = utils::ccw_face_normal([points[i1], points[i2]])?;
+                }
+            }
+
             Some(ConvexPolygon { points, normals })
         } else {
             None

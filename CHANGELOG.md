@@ -7,6 +7,11 @@
   `UnknownContactManifoldsWorkspace`, which the relevant algorithm can replace with a workspace
   of the correct type at its next execution.
 
+### Fixed
+
+- `ConvexPolygon::from_convex_polyline` and `from_convex_hull` no longer return `None` for round polygons with
+  many points.
+
 ## 0.31.1
 
 ### Modified
