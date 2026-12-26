@@ -7,6 +7,11 @@
   `UnknownContactManifoldsWorkspace`, which the relevant algorithm can replace with a workspace
   of the correct type at its next execution.
 
+### Fixed
+
+- `TriMesh::reverse` no longer mixes up two of the edge pseudo-normals of each triangle, which gave wrong
+  results for inside/outside tests.
+
 ## 0.31.1
 
 ### Modified

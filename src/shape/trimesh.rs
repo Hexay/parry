@@ -1320,6 +1320,8 @@ impl TriMesh {
                 n[0] = -n[0];
                 n[1] = -n[1];
                 n[2] = -n[2];
+                // Swapping the first two vertices also swaps the edges to the third one.
+                n.swap(1, 2);
             }
         }
 
