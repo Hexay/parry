@@ -7,6 +7,10 @@
   `UnknownContactManifoldsWorkspace`, which the relevant algorithm can replace with a workspace
   of the correct type at its next execution.
 
+### Fixed
+
+- `TriMesh::intersection_with_plane` and its variants no longer miss segments of open meshes.
+
 ## 0.31.1
 
 ### Modified

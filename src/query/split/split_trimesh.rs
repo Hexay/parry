@@ -567,8 +567,15 @@ impl TriMesh {
         let mut polyline_indices: Vec<[u32; 2]> = Vec::with_capacity(index_adjacencies.len() + 1);
 
         let mut seen = vec![false; index_adjacencies.len()];
-        for (idx, neighbors) in index_adjacencies.iter().enumerate() {
+        // The ends of open polylines come first: a traversal that starts in the middle
+        // of one can't be continued in the other direction.
+        let num_indices = index_adjacencies.len();
+        let ends = (0..num_indices).filter(|idx| index_adjacencies[*idx].len() == 1);
+        for idx in ends.chain(0..num_indices) {
+            let neighbors = &index_adjacencies[idx];
             if !seen[idx] {
+                seen[idx] = true;
+
                 // Start a new component
                 // Traverse the adjencies until the loop closes
 
