@@ -7,6 +7,10 @@
   `UnknownContactManifoldsWorkspace`, which the relevant algorithm can replace with a workspace
   of the correct type at its next execution.
 
+### Fixed
+
+- `ConvexPolygon::scaled` and `ConvexPolyhedron::scaled` now give the right normals for non-uniform scales.
+
 ## 0.31.1
 
 ### Modified

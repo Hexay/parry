@@ -859,7 +859,8 @@ impl ConvexPolyhedron {
         self.points.iter_mut().for_each(|pt| *pt *= scale);
 
         for f in &mut self.faces {
-            f.normal = (f.normal * scale).try_normalize().unwrap_or(f.normal);
+            // Normals scale with the inverse, to stay orthogonal to the scaled faces.
+            f.normal = (f.normal / scale).try_normalize().unwrap_or(f.normal);
         }
 
         for e in &mut self.edges {

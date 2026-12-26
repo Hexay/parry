@@ -397,7 +397,8 @@ impl ConvexPolygon {
         self.points.iter_mut().for_each(|pt| *pt *= scale);
 
         for n in &mut self.normals {
-            let scaled = *n * scale;
+            // Normals scale with the inverse, to stay orthogonal to the scaled edges.
+            let scaled = *n / scale;
             *n = scaled.try_normalize()?;
         }
 
