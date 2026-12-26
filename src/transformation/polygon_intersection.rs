@@ -628,6 +628,9 @@ pub fn convex_polygons_intersection_with_tolerances(
                 }
                 out(None, Some(PolylinePointLocation::OnVertex(b)))
             }
+
+            // Equal polygons enclose each other, but must only be output once.
+            return;
         }
 
         let mut orient = TriangleOrientation::Degenerate;

@@ -7,6 +7,10 @@
   `UnknownContactManifoldsWorkspace`, which the relevant algorithm can replace with a workspace
   of the correct type at its next execution.
 
+### Fixed
+
+- `convex_polygons_intersection` no longer outputs the polygon twice if both polygons are equal.
+
 ## 0.31.1
 
 ### Modified
