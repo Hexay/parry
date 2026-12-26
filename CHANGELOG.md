@@ -7,6 +7,10 @@
   `UnknownContactManifoldsWorkspace`, which the relevant algorithm can replace with a workspace
   of the correct type at its next execution.
 
+### Fixed
+
+- The angular inertia of 2D capsules is no longer up to a few percent too small.
+
 ## 0.31.1
 
 ### Modified

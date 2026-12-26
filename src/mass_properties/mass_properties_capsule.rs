@@ -1,4 +1,6 @@
 use crate::mass_properties::MassProperties;
+#[cfg(feature = "dim2")]
+use crate::math::RealField;
 use crate::math::{Real, Vector};
 #[cfg(feature = "dim3")]
 use crate::shape::Capsule;
@@ -140,7 +142,9 @@ impl MassProperties {
         #[cfg(feature = "dim2")]
         {
             let h = half_height * 2.0;
-            let extra = (h * h * 0.25 + h * radius * 3.0 / 8.0) * ball_vol * density;
+            // Distance between the center and the centroid of a half disk.
+            let centroid = radius * 4.0 / (3.0 * Real::pi());
+            let extra = (h * h * 0.25 + h * centroid) * ball_vol * density;
             cap_i += extra;
             Self::new(local_com, cap_mass, cap_i)
         }
