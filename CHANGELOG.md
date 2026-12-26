@@ -7,6 +7,10 @@
   `UnknownContactManifoldsWorkspace`, which the relevant algorithm can replace with a workspace
   of the correct type at its next execution.
 
+### Fixed
+
+- Projecting the center of a `Ball` on its surface no longer gives NaN.
+
 ## 0.31.1
 
 ### Modified

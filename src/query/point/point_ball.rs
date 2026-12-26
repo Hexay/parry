@@ -13,6 +13,9 @@ impl PointQuery for Ball {
 
         if inside && solid {
             PointProjection::new(true, pt)
+        } else if distance_squared == 0.0 {
+            // All the points of the surface are equally close to the center.
+            PointProjection::new(true, Vector::Y * self.radius)
         } else {
             let proj = pt * (self.radius / <Real as ComplexField>::sqrt(distance_squared));
             PointProjection::new(inside, proj)
