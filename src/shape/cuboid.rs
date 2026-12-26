@@ -152,7 +152,7 @@ impl Cuboid {
     /// # }
     /// ```
     pub fn scaled(self, scale: Vector) -> Self {
-        let new_hext = self.half_extents * scale;
+        let new_hext = self.half_extents * scale.abs();
         Self {
             half_extents: new_hext,
         }

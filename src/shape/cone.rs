@@ -130,6 +130,8 @@ impl Cone {
         scale: Vector,
         nsubdivs: u32,
     ) -> Option<Either<Self, super::ConvexPolyhedron>> {
+        // Mirroring the cone horizontally has no effect.
+        let scale = Vector::new(scale.x.abs(), scale.y, scale.z.abs());
         // NOTE: if the y scale is negative, the result cone points downwards,
         //       which can’t be represented with this Cone (without a transform).
         if scale.x != scale.z || scale.y < 0.0 {

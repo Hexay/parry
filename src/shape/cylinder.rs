@@ -179,6 +179,8 @@ impl Cylinder {
         scale: Vector,
         nsubdivs: u32,
     ) -> Option<Either<Self, super::ConvexPolyhedron>> {
+        // The cylinder is symmetric, so mirroring it has no effect.
+        let scale = scale.abs();
         if scale.x != scale.z {
             // The scaled shape isn't a cylinder.
             let (mut vtx, idx) = self.to_trimesh(nsubdivs);

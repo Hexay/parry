@@ -7,6 +7,11 @@
   `UnknownContactManifoldsWorkspace`, which the relevant algorithm can replace with a workspace
   of the correct type at its next execution.
 
+### Fixed
+
+- Scaling a `Cuboid`, `Cylinder` or `Cone` by a negative factor no longer panics or gives a shape with negative
+  dimensions.
+
 ## 0.31.1
 
 ### Modified
